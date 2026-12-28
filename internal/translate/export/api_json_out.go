@@ -25,6 +25,9 @@ type APIJSONOptions struct {
 	// InheritedMembers completes the derived families that repeat inherited members
 	// on every Namespace and Type (apiJSONInheritedFamilies); off, an element carries its owned structure.
 	InheritedMembers bool
+	// skipsCompleted reports the completed derived properties of a metaclass the caller drops,
+	// which are then never evaluated. Nil evaluates them all.
+	skipsCompleted func(metaclass, property string) bool
 }
 
 const (
@@ -1420,7 +1423,7 @@ func apiJSONRealLexical(lexical string) string {
 // apiJSONOwnedStubIDs are the library stubs the owned structure reaches: the ones the model's
 // own elements reference, and what those stubs state in turn.
 func apiJSONOwnedStubIDs(graph *rdf.Graph, subjects []rdf.Term, writer apiJSONElementWriter) (map[string]bool, error) {
-	writer.options.Omitted, writer.options.Diagnostic = nil, nil
+	writer.options.Omitted, writer.options.Diagnostic, writer.options.skipsCompleted = nil, nil, nil
 	reached := map[string]bool{}
 	for _, subject := range subjects {
 		if LibraryReference(graph, subject) {
