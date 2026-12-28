@@ -13,6 +13,10 @@ To release, tag a commit of this branch and push the tag. The version is what fo
 
     git tag violet/0.13.0-violet.2 && git push origin violet/0.13.0-violet.2
 
+To check a published binary, build it from a depth-1 clone of the tag, as CI does: Go embeds a version
+it derives from the tags it can see, so a full clone gives another hash. 0.13.0-violet.1 was published
+by the single-job workflow in its tag; the publish job that replaced it has not run yet.
+
 Tags must not start with `v`: upstream's release workflows run on those.
 
 A new change goes on this branch as its own commit. Work meant for upstream belongs on a
