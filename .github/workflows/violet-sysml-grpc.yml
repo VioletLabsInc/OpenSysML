@@ -41,6 +41,8 @@ jobs:
       - name: Test the export
         run: |
           make stdlib-snapshot
+          # One export test reads a training model, which is not vendored
+          ./scripts/download-training-examples.sh
           go test ./internal/translate/export ./internal/translate/convert
       - name: Build
         env:
