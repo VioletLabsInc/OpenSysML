@@ -34,7 +34,7 @@ for (const [os, cpu, goArch] of [
   writeFileSync(join(directory, "package.json"), `${JSON.stringify(manifest, null, 2)}\n`);
   writeFileSync(
     join(directory, "README.md"),
-    `# ${name}\n\n${readFileSync("violet/README.md", "utf8").split("\n").slice(2, 7).join("\n")}\n\n` +
+    `# ${name}\n\n${readFileSync("violet/README.md", "utf8").split("\n").slice(2, 8).join("\n")}\n\n` +
       `SHA-256 of \`bin/sysml-grpc\`: \`${digest}\`\n`,
   );
   console.log(`${name}@${version}  ${digest}`);
