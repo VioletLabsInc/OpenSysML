@@ -68,5 +68,13 @@ jobs:
         if: github.ref_type == 'tag'
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          for directory in build/packages/*/; do npm publish "./$directory"; done
+          # A public package can never be made private again, so stop at the first one that is not
+          for directory in build/packages/*/; do
+            npm publish "./$directory" --tag latest
+            name=$(node -p "require('./$directory/package.json').name.split('/')[1]")
+            visibility=$(gh api "orgs/$GITHUB_REPOSITORY_OWNER/packages/npm/$name" --jq .visibility)
+            echo "$name is $visibility"
+            [ "$visibility" = private ]
+          done
