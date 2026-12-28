@@ -12,13 +12,13 @@ until Violet moves to an OpenSysML release that has the change.
 
 To release, tag a commit of this branch and push the tag. The version is what follows `violet/`:
 
-    git tag violet/0.13.0-violet.3 && git push origin violet/0.13.0-violet.3
+    git tag violet/0.13.0-violet.4 && git push origin violet/0.13.0-violet.4
 
-From 0.13.0-violet.2 on, each package carries a build attestation. To check one:
+From 0.13.0-violet.3 on, each package carries a build attestation. To check one:
 
-    npm pack @violetlabsinc/sysml-grpc-linux-x64@0.13.0-violet.2
-    gh attestation verify violetlabsinc-sysml-grpc-linux-x64-0.13.0-violet.2.tgz \
-      --repo VioletLabsInc/OpenSysML --source-ref refs/tags/violet/0.13.0-violet.2
+    npm pack @violetlabsinc/sysml-grpc-linux-x64@0.13.0-violet.3
+    gh attestation verify violetlabsinc-sysml-grpc-linux-x64-0.13.0-violet.3.tgz \
+      --repo VioletLabsInc/OpenSysML --source-ref refs/tags/violet/0.13.0-violet.3
 
 A rebuild gives the same bytes when made from a depth-1 clone of the tag, as CI does: Go embeds a
 version it derives from the tags it can see.
